@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema de Registro/Login</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <main class="auth-container">
+    <!-- Toggle entre Login y Registro -->
+    <div class="form-toggle" role="tablist" aria-label="Cambiar formulario">
+      <button class="toggle-btn active" data-form="login" type="button"
+              role="tab" aria-selected="true" aria-controls="login-section" id="login-tab">
+        Iniciar Sesión
+      </button>
+      <button class="toggle-btn" data-form="register" type="button"
+              role="tab" aria-selected="false" aria-controls="register-section" id="register-tab">
+        Registrarse
+      </button>
+    </div>
+
+    <!-- Formulario de Login -->
+    <section class="form-section active" id="login-section" role="tabpanel"
+             aria-labelledby="login-tab">
+      <h2>Bienvenido de nuevo</h2>
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="login-email" class="sr-only">Correo electrónico</label>
+          <div class="form-field">
+            <input type="email" id="login-email" name="email"
+                   placeholder="Correo electrónico" required
+                   autocomplete="email" spellcheck="false" inputmode="email"/>
+            <span class="field-status" aria-hidden="true"></span>
+          </div>
+          <div class="error-message" id="login-email-error" aria-live="polite"></div>
+          <div class="success-message" id="login-email-success" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password" class="sr-only">Contraseña</label>
+          <div class="form-field">
+            <input type="password" id="login-password" name="password"
+                   placeholder="Contraseña" required
+                   autocomplete="current-password" minlength="8"/>
+            <span class="field-status" aria-hidden="true"></span>
+          </div>
+          <div class="error-message" id="login-password-error" aria-live="polite"></div>
+          <div class="success-message" id="login-password-success" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="login-btn">
+          <span class="btn-text">Iniciar Sesión</span>
+          <span class="loading" style="display:none;" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Formulario de Registro -->
+    <section class="form-section" id="register-section" role="tabpanel"
+             aria-labelledby="register-tab" hidden>
+      <h2>Crear una cuenta</h2>
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="register-name" class="sr-only">Nombre completo</label>
+          <div class="form-field">
+            <input type="text" id="register-name" name="name"
+                   placeholder="Nombre completo" required
+                   autocomplete="name"/>
+            <span class="field-status" aria-hidden="true"></span>
+          </div>
+          <div class="error-message" id="register-name-error" aria-live="polite"></div>
+          <div class="success-message" id="register-name-success" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-email" class="sr-only">Correo electrónico</label>
+          <div class="form-field">
+            <input type="email" id="register-email" name="email"
+                   placeholder="Correo electrónico" required
+                   autocomplete="email" spellcheck="false" inputmode="email"/>
+            <span class="field-status" aria-hidden="true"></span>
+          </div>
+          <div class="error-message" id="register-email-error" aria-live="polite"></div>
+          <div class="success-message" id="register-email-success" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-username" class="sr-only">Nombre de usuario</label>
+          <div class="form-field">
+            <input type="text" id="register-username" name="username"
+                   placeholder="Nombre de usuario" required
+                   autocomplete="username" spellcheck="false"/>
+            <span class="field-status" aria-hidden="true"></span>
+          </div>
+          <div class="error-message" id="register-username-error" aria-live="polite"></div>
+          <div class="success-message" id="register-username-success" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-password" class="sr-only">Contraseña</label>
+          <div class="form-field">
+            <input type="password" id="register-password" name="password"
+                   placeholder="Contraseña" required
+                   autocomplete="new-password" minlength="8"/>
+            <span class="field-status" aria-hidden="true"></span>
+          </div>
+          <div class="error-message" id="register-password-error" aria-live="polite"></div>
+          <div class="success-message" id="register-password-success" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-confirm-password" class="sr-only">Confirmar contraseña</label>
+          <div class="form-field">
+            <input type="password" id="register-confirm-password" name="confirmPassword"
+                   placeholder="Confirmar contraseña" required
+                   autocomplete="new-password" minlength="8"/>
+            <span class="field-status" aria-hidden="true"></span>
+          </div>
+          <div class="error-message" id="register-confirm-password-error" aria-live="polite"></div>
+          <div class="success-message" id="register-confirm-password-success" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="register-btn">
+          <span class="btn-text">Registrarse</span>
+          <span class="loading" style="display:none;" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Estado de la aplicación -->
+    <div class="app-status" id="app-status" role="status" aria-live="polite">
+      <div class="status-message" id="status-message"></div>
+    </div>
+  </main>
+
+  <noscript>Necesitás habilitar JavaScript para usar este sistema.</noscript>
+  <script src="script.js"></script>
+</body>
+</html>
